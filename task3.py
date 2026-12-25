@@ -15,7 +15,8 @@ def get_hostname(address):
         url.port
 
         if ":" not in hostname:
-            for label in hostname.removesuffix(".").split("."):
+            hostname = hostname.removesuffix(".")
+            for label in hostname.split("."):
                 if label != label.strip("-") or not label.replace("-", "").isalnum():
                     return None
         return hostname
@@ -25,7 +26,7 @@ def get_hostname(address):
 
 domains = set()
 try:
-    with open("urls.txt", encoding="utf-8") as file:
+    with open("urls.txt", encoding="utf-8-sig") as file:
         for line in file:
             hostname = get_hostname(line.strip())
             if hostname:

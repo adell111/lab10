@@ -2,7 +2,7 @@ import math
 
 numbers = []
 try:
-    with open("numbers.txt", encoding="utf-8") as file:
+    with open("numbers.txt", encoding="utf-8-sig") as file:
         for line in file:
             try:
                 number = float(line)
@@ -17,8 +17,11 @@ except (OSError, UnicodeError):
 else:
     if numbers:
         total = sum(numbers)
-        print(f"Сумма: {total}")
-        print(f"Среднее: {total / len(numbers)}")
-        print(f"Максимум: {max(numbers)}")
+        if math.isfinite(total):
+            print(f"Сумма: {total}")
+            print(f"Среднее: {total / len(numbers)}")
+            print(f"Максимум: {max(numbers)}")
+        else:
+            print("Ошибка: сумма чисел слишком велика.")
     else:
         print("В файле numbers.txt нет корректных чисел.")

@@ -4,7 +4,7 @@ from math import isfinite
 def main():
     numbers = []
     try:
-        with open("numbers.txt", encoding="utf-8") as file:
+        with open("numbers.txt", encoding="utf-8-sig") as file:
             for line_number, line in enumerate(file, 1):
                 if not line.strip():
                     continue
