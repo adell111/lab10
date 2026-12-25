@@ -19,3 +19,6 @@
 | 2 | Записывает сумму и среднее чисел из `numbers.txt` в `result.txt` | `python "independent work/task2.py"` |
 | 3 | Выводит средний балл каждого студента по `grades.csv` | `python "independent work/task3.py"` |
 | 4 | Сохраняет строки со словом `ERROR` из `app.log` в `errors.log` | `python "independent work/task4.py"` |
+| 5 | Подсчитывает `ERROR`, `WARNING` и `INFO`, выводит статистику и сохраняет её в `report.txt` | `python "independent work/task5.py"` |
+| 6 | Добавляет задачи и отмечает выполненные. Список хранится в `tasks.txt` | `python "independent work/task6.py"` |
+| 7 | Читает файл по имени и обрабатывает ошибки чтения | `python "independent work/task7.py"` |
