@@ -1,0 +1,7 @@
+https://example.org/about
+http://EXAMPLE.ORG:8080/news
+https://example.org/about
+https://docs.python.org/3/
+https://www.python.org/
+https:///missing-host
+это не URL
