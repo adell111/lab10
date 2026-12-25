@@ -6,6 +6,7 @@ def main():
     try:
         with open("numbers.txt", encoding="utf-8-sig") as file:
             for line_number, line in enumerate(file, 1):
+                # Пустые строки пропускаем, а для неверных чисел показываем номер строки.
                 if not line.strip():
                     continue
                 try:
@@ -17,6 +18,7 @@ def main():
                     continue
                 numbers.append(number)
 
+        # Без чисел среднее вычислить нельзя.
         if not numbers:
             print("В numbers.txt нет корректных чисел.")
             return
@@ -26,6 +28,7 @@ def main():
             print("Ошибка: сумма чисел слишком велика.")
             return
 
+        # В файле остаётся только результат текущего расчёта.
         with open("result.txt", "w", encoding="utf-8") as file:
             file.write(f"Сумма: {total}\nСреднее: {total / len(numbers)}\n")
         print("Результат записан в result.txt.")

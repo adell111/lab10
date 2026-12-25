@@ -5,6 +5,7 @@ from math import isfinite
 def main():
     grades_by_student = {}
     try:
+        # csv.reader учитывает запятые внутри полей в кавычках.
         with open("grades.csv", encoding="utf-8-sig", newline="") as file:
             reader = csv.reader(file, strict=True)
             header = next(reader, [])
@@ -23,6 +24,7 @@ def main():
                 except ValueError:
                     print(f"Пропущено: неверные данные в строке {reader.line_num}.")
                     continue
+                # Если ФИО встретилось впервые, создаём для него список оценок.
                 grades_by_student.setdefault(name, []).append(grade)
     except (OSError, UnicodeError, csv.Error):
         print("Ошибка: не удалось прочитать grades.csv в формате CSV (UTF-8).")
@@ -34,6 +36,7 @@ def main():
 
     print("Средние баллы:")
     for name, grades in grades_by_student.items():
+        # :.2f выводит средний балл с двумя знаками после точки.
         print(f"{name}: {sum(grades) / len(grades):.2f}")
 
 
